@@ -1,11 +1,16 @@
-
 <!-- <router-outlet></router-outlet> -->
 
+<form [formGroup]="userform">
+  <label for="name">Name: </label>
+  <input id="name" type="text" formControlName="firstname" />
+  <label for="mail">Email: </label>
+  <input id="mail" type="text" formControlName="email" />
+</form>
 
-<label for="name">Name: </label>
-<input id="name" type="text" [formControl]="firstname">
+<p>{{userform.get('firstname')?.valid}}</p>
+<p>{{ userform.valid }}</p>
 
-<button (click)="updateInput()" [disabled]="!firstname.valid">Submit</button>
+<!-- <button (click)="updateInput()" [disabled]="!firstname.valid">Submit</button>
 
 @if(firstname.touched && !firstname.valid) {
   <p>Fehler</p>
@@ -14,7 +19,7 @@
 <button (click)="untouch()">untouchen</button>
 
 <h2>touched {{ firstname.touched }}</h2>
-<h2>dirty {{ firstname.dirty }}</h2>
+<h2>dirty {{ firstname.dirty }}</h2> -->
 
 <!-- 
 <h2>{{ firstname.valid }}</h2>
