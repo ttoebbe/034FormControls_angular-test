@@ -7,5 +7,15 @@
 
 <button (click)="updateInput()" [disabled]="!firstname.valid">Submit</button>
 
+@if(firstname.touched && !firstname.valid) {
+  <p>Fehler</p>
+}
+
+<button (click)="untouch()">untouchen</button>
+
+<h2>touched {{ firstname.touched }}</h2>
+<h2>dirty {{ firstname.dirty }}</h2>
+
+<!-- 
 <h2>{{ firstname.valid }}</h2>
-<h2>{{ firstname.value }}</h2>
+<h2>{{ firstname.value }}</h2> -->
