@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +9,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './app.scss'
 })
 export class App {
-  firstname = new FormControl('');
+  firstname = new FormControl('', {
+    validators: [Validators.required, Validators.minLength(3)],
+  });
+
+  updateInput() {
+    this.firstname.setValue('GroßmeisterPflo');
+  }
+
 }

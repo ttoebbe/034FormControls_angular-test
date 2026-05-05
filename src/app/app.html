@@ -5,4 +5,7 @@
 <label for="name">Name: </label>
 <input id="name" type="text" [formControl]="firstname">
 
+<button (click)="updateInput()" [disabled]="!firstname.valid">Submit</button>
+
+<h2>{{ firstname.valid }}</h2>
 <h2>{{ firstname.value }}</h2>
