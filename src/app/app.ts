@@ -16,6 +16,12 @@ export class App {
     email: ['', [Validators.required, Validators.email]],
   });
 
+get email() {  
+  return this.userform.get('email');
+}
+
+
+
   // userform = new FormGroup({
   //   firstname: new FormControl('', {
   //     validators: [Validators.required, Validators.minLength(4)],
