@@ -1,14 +1,16 @@
 <!-- <router-outlet></router-outlet> -->
 
-<form [formGroup]="userform">
+<form [formGroup]="userform" (ngSubmit)="formSubmit()">
   <label for="name">Name: </label>
   <input id="name" type="text" formControlName="firstname" />
   <label for="mail">Email: </label>
   <input id="mail" type="text" formControlName="email" />
+  <button type="submit">Submit</button>
+  <button (click)="formReset()">reset</button>
 </form>
 
-<p>{{userform.get('firstname')?.valid}}</p>
-<p>{{ userform.valid }}</p>
+<!-- <p>{{userform.get('firstname')?.valid}}</p>
+<p>{{ userform.valid }}</p> -->
 
 <!-- <button (click)="updateInput()" [disabled]="!firstname.valid">Submit</button>
 

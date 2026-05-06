@@ -17,6 +17,14 @@ export class App {
       validators: [Validators.required, Validators.email],
     }),
   });
+
+  formSubmit() {
+    console.log(this.userform.value);
+  }
+
+  formReset() {
+    this.userform.reset();
+  }
 }
 
 // updateInput() {
