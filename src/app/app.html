@@ -9,7 +9,7 @@
   <button (click)="formReset()">reset</button>
 </form>
 
-<p>{{email?.value}}</p>
+<p>{{userform.get('firstname')?.valid}}</p>
 
 <button (click)="fillform()">fillform</button>
 <button (click)="patchform()">patchform</button>

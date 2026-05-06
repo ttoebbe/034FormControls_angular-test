@@ -1,6 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { email } from '@angular/forms/signals';
+
+
+//normal in eigene Datei-...
+export function forbiddenNameValidator(nameRe: string): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    return control.value == nameRe ? { forbiddenName: { value: control.value } } : null;
+  };
+}
 
 @Component({
   selector: 'app-root',
@@ -12,7 +20,7 @@ export class App {
   fb = inject(FormBuilder);
 
   userform = this.fb.group({
-    firstname: ['Alex', [Validators.required, Validators.minLength(4)]],
+    firstname: ['Alex', [forbiddenNameValidator('Paul'), Validators.required, Validators.minLength(4)]],
     email: ['', [Validators.required, Validators.email]],
   });
 
