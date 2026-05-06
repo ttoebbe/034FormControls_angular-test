@@ -18,6 +18,18 @@ export class App {
     }),
   });
 
+  fillform() {
+    this.userform.setValue({
+      firstname: 'GroßmeisterPflo',
+      email: 'großmeisterpflo@example.com',
+    });
+  }
+  patchform() {
+    this.userform.patchValue({
+      firstname: 'Banana',
+    });
+  }
+
   formSubmit() {
     console.log(this.userform.value);
   }
